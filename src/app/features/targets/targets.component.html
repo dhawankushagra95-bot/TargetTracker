@@ -1,0 +1,108 @@
+<!-- Page title and Add button -->
+<header class="page-header">
+  <div>
+    <h1>Targets</h1>
+    <p>Add, edit and search target profiles</p>
+  </div>
+  <button type="button" class="btn primary" (click)="add()">+ Add target</button>
+</header>
+
+<!-- Add / edit form -->
+<form class="card form" *ngIf="form" (ngSubmit)="save()">
+  <h2>{{ form.id ? 'Edit target' : 'New target' }}</h2>
+  <div class="fields">
+    <label>Name <input name="name" [(ngModel)]="form.name" required maxlength="60" /></label>
+    <label>Organisation
+      <select name="organisation" [(ngModel)]="form.organisation">
+        <option *ngFor="let o of organisations">{{ o }}</option>
+      </select>
+    </label>
+    <label>Home city
+      <select name="city" [(ngModel)]="form.city">
+        <option *ngFor="let c of cities">{{ c }}</option>
+      </select>
+    </label>
+    <label>Status
+      <select name="status" [(ngModel)]="form.status">
+        <option *ngFor="let s of statuses">{{ s }}</option>
+      </select>
+    </label>
+    <label>Risk
+      <select name="risk" [(ngModel)]="form.risk">
+        <option *ngFor="let r of risks">{{ r }}</option>
+      </select>
+    </label>
+  </div>
+  <div class="actions">
+    <button type="submit" class="btn primary" [disabled]="!form.name.trim()">Save</button>
+    <button type="button" class="btn" (click)="form = null">Cancel</button>
+  </div>
+</form>
+
+<!-- Profile of one target -->
+<div class="card details" *ngIf="selected">
+  <div class="profile">
+    <span class="avatar">{{ initials }}</span>
+    <div class="grow">
+      <h2>{{ selected.name }}</h2>
+      <div class="chips">
+        <span class="chip">{{ selected.organisation }}</span>
+        <span class="chip">{{ selected.city }}</span>
+        <span class="chip">{{ selected.status }}</span>
+        <span class="badge" [ngClass]="selected.risk.toLowerCase()">{{ selected.risk }} risk</span>
+      </div>
+    </div>
+    <a class="btn primary" routerLink="/geo" [queryParams]="{ target: selected.id }">Live map history</a>
+    <button type="button" class="btn" (click)="close()">Close</button>
+  </div>
+
+  <!-- Add an event -->
+  <form class="add-event" (ngSubmit)="addEvent()">
+    <label>Event type
+      <select name="type" [(ngModel)]="newEvent.type">
+        <option *ngFor="let t of eventTypes">{{ t }}</option>
+      </select>
+    </label>
+    <label>City
+      <select name="city" [(ngModel)]="newEvent.city">
+        <option *ngFor="let c of cities">{{ c }}</option>
+      </select>
+    </label>
+    <label>Date <input type="date" name="date" [(ngModel)]="newEvent.date" [max]="today" required /></label>
+    <button type="submit" class="btn primary" [disabled]="!newEvent.date || newEvent.date > today">+ Add event</button>
+  </form>
+
+  <!-- Events, newest first -->
+  <h3>Timeline ({{ selectedEvents.length }})</h3>
+  <p class="hint" *ngIf="!selectedEvents.length">No events yet. Add the first one above.</p>
+  <ul class="timeline">
+    <li *ngFor="let e of selectedEvents">
+      <span><strong>{{ e.type }}</strong><span class="muted">{{ e.date | date: 'd MMM y' }}</span></span>
+      <button type="button" class="link danger" (click)="removeEvent(e)">Delete</button>
+    </li>
+  </ul>
+</div>
+
+<!-- Search, filter and table -->
+<div class="card table-card">
+  <div class="toolbar">
+    <input type="search" placeholder="Search name, city, group or status" aria-label="Search" [(ngModel)]="search" />
+    <select aria-label="Filter by risk" [(ngModel)]="riskFilter" (ngModelChange)="applyRiskFilter()">
+      <option value="All">All risk levels</option>
+      <option *ngFor="let r of risks" [value]="r">{{ r }} risk</option>
+    </select>
+  </div>
+
+  <ag-grid-angular
+    class="ag-theme-quartz"
+    domLayout="autoHeight"
+    [rowData]="rows"
+    [columnDefs]="columns"
+    [defaultColDef]="defaultColumn"
+    [quickFilterText]="search"
+    [pagination]="true"
+    [paginationPageSize]="10"
+    [paginationPageSizeSelector]="[10, 20, 50]"
+    (cellClicked)="onCellClicked($event)"
+  ></ag-grid-angular>
+</div>

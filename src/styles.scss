@@ -1,0 +1,181 @@
+@use 'leaflet/dist/leaflet.css';
+@use 'ag-grid-community/styles/ag-grid.css' as agGrid;
+@use 'ag-grid-community/styles/ag-theme-quartz.css' as agTheme;
+@use '@fontsource/inter/400.css' as inter400;
+@use '@fontsource/inter/500.css' as inter500;
+@use '@fontsource/inter/600.css' as inter600;
+@use '@fontsource/inter/700.css' as inter700;
+
+/* Colours for light mode. Dark mode below only changes these values. */
+:root {
+  color-scheme: light;
+  --page: #f4f6fb;
+  --surface: #ffffff;
+  --surface-hover: #f6f8fc;
+  --border: #e5e9f2;
+  --text: #141b2d;
+  --muted: #667085;
+  --accent: #3b6ef5;
+  --accent-soft: #eaf0ff;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.05);
+  --sea: #eaf1fb;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b1020;
+  --surface: #131a2e;
+  --surface-hover: #1a2340;
+  --border: #232d4a;
+  --text: #e8ecf6;
+  --muted: #95a0bb;
+  --accent: #6c93ff;
+  --accent-soft: #1d2a52;
+  --shadow: none;
+  --sea: #0c1426;
+}
+
+/* Basics */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", sans-serif;
+  background: var(--page);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* White boxes */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  min-width: 0;
+}
+
+.card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+
+/* Leaflet creates the map elements itself, so their styles have to be global. */
+.leaflet-container { font-family: inherit; }
+/* Dark mode turns the map tiles dark */
+:root[data-theme='dark'] .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
+
+.leaflet-bar a,
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip,
+.leaflet-tooltip,
+.leaflet-container .leaflet-control-attribution {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.leaflet-bar a:hover { background: var(--surface-hover); color: var(--text); }
+.leaflet-tooltip::before { display: none; }
+
+/* Shared by all pages */
+.page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+.page-header h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.page-header p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.title-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.hint { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.muted { color: var(--muted); font-size: 12px; }
+.form, .details, .report { margin-bottom: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Buttons */
+.btn { padding: 9px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: 500 13px Inter, sans-serif; cursor: pointer; text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.link { text-align: left; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 500; cursor: pointer; }
+.link.danger { color: #e5484d; }
+
+/* Form fields */
+input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--page); color: var(--text); font: 400 14px Inter, sans-serif; }
+label { display: block; margin-bottom: 14px; color: var(--muted); font-size: 13px; font-weight: 500; }
+label input, label select, label textarea { margin-top: 6px; }
+textarea { resize: vertical; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); column-gap: 14px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.toolbar input { flex: 1; min-width: 200px; width: auto; }
+.toolbar select { width: auto; }
+.actions select { width: auto; min-width: 180px; }
+
+/* AG Grid uses the app's colours, so it follows light and dark mode. */
+.ag-theme-quartz {
+  display: block;
+  width: 100%;
+  --ag-font-family: Inter, "Segoe UI", sans-serif;
+  --ag-background-color: var(--surface);
+  --ag-foreground-color: var(--text);
+  --ag-header-background-color: var(--page);
+  --ag-header-foreground-color: var(--muted);
+  --ag-border-color: var(--border);
+  --ag-row-border-color: var(--border);
+  --ag-row-hover-color: var(--surface-hover);
+  --ag-odd-row-background-color: var(--surface);
+  --ag-active-color: var(--accent);
+}
+.grid-link { color: var(--accent); font-weight: 500; cursor: pointer; }
+.ag-theme-quartz .link + .link { margin-left: 14px; }
+
+/* Risk labels */
+.badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.badge.low { background: rgba(10, 172, 35, 0.16); }
+.badge.medium { background: rgba(251, 179, 21, 0.22); }
+.badge.high { background: rgba(220, 60, 61, 0.2); }
+
+/* Live feed list */
+.list { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+/* The side card is as tall as the map card; its lists share the space and scroll */
+.side { display: flex; flex-direction: column; box-sizing: border-box; height: 602px; }
+.side h2 ~ h2 { margin-top: 18px; }
+.list.feed { flex: 1; min-height: 0; overflow-y: auto; }
+.list.feed li { flex-direction: column; align-items: flex-start; gap: 2px; }
+.live { margin-left: 8px; color: #e5484d; font-size: 12px; }
+
+/* Map size and page columns */
+.map { height: 440px; border-radius: 10px; background: var(--sea); isolation: isolate; }
+.map.tall { height: 560px; }
+.split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 1000px) { .split { grid-template-columns: minmax(0, 1fr); } }
+
+/* Report text */
+.report h3 { margin: 18px 0 4px; font-size: 13px; color: var(--muted); }
+.report .text { margin: 0; white-space: pre-wrap; line-height: 1.6; }
+
+/* Printing a report shows only the report, in light colours. */
+@media print {
+  nav, .topbar, .no-print { display: none !important; }
+  :root { --page: #fff !important; --surface: #fff !important; --text: #000 !important; --muted: #444 !important; }
+  .report { border: 0; box-shadow: none; }
+}
+
+/* Target profile */
+.profile { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; }
+.profile h2 { margin: 0 0 6px; font-size: 18px; }
+.grow { flex: 1; min-width: 200px; }
+.avatar { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 3px 10px; border: 1px solid var(--border); border-radius: 12px; font-size: 12px; }
+.add-event { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 14px; margin-bottom: 18px; border-radius: 12px; background: var(--page); }
+.add-event label { flex: 1; min-width: 150px; margin: 0; }
+.add-event input, .add-event select { background: var(--surface); }
+.details h3 { margin: 0 0 10px; font-size: 14px; }
+
+.timeline { margin: 0; padding: 0; list-style: none; max-height: 320px; overflow-y: auto; }
+.timeline li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 4px 14px 24px; font-size: 14px; }
+.timeline li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.timeline li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 24px; bottom: -11px; width: 1px; background: var(--border); }
+.timeline .muted { display: block; }
+
+.toast { position: fixed; right: 24px; bottom: 24px; z-index: 2000; padding: 12px 18px; border-radius: 10px; background: #101828; color: #fff; font-size: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.form, .details, .report, .toast { animation: appear 0.2s ease-out; }
+@keyframes appear { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

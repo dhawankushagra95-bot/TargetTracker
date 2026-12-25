@@ -1,0 +1,37 @@
+<!-- Side menu -->
+<nav>
+  <div class="brand"><span class="logo">T</span>TargetTracker</div>
+
+  <a class="item" routerLink="/dashboard" routerLinkActive="active">
+    <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z" /></svg>
+    Dashboard
+  </a>
+  <a class="item" routerLink="/targets" routerLinkActive="active">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
+    Targets
+  </a>
+  <a class="item" routerLink="/geo" routerLinkActive="active">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
+    Geo Intelligence
+  </a>
+  <a class="item" routerLink="/reports" routerLinkActive="active">
+    <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6" /></svg>
+    Reports
+  </a>
+</nav>
+
+<div class="content">
+  <!-- Top bar with the light / dark button -->
+  <div class="topbar">
+    <span class="note">Demo project · Sample data only</span>
+    <button type="button" (click)="toggleTheme()">
+      <svg *ngIf="!darkMode" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg>
+      <svg *ngIf="darkMode" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" /></svg>
+      {{ darkMode ? 'Light mode' : 'Dark mode' }}
+    </button>
+  </div>
+  <!-- The current page appears here -->
+  <main><router-outlet></router-outlet></main>
+  <!-- Short "saved" message -->
+  <div class="toast" role="status" *ngIf="toast.message">{{ toast.message }}</div>
+</div>

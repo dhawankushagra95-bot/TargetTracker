@@ -1,0 +1,74 @@
+<!-- Page title and New button -->
+<header class="page-header no-print">
+  <div>
+    <h1>Reports</h1>
+    <p>Write findings and recommendations</p>
+  </div>
+  <button type="button" class="btn primary" (click)="add()">+ New report</button>
+</header>
+
+<!-- Write or edit a report -->
+<form class="card form no-print" *ngIf="form" (ngSubmit)="save()">
+  <h2>{{ form.id ? 'Edit report' : 'New report' }}</h2>
+  <div class="fields">
+    <label>Title <input name="title" [(ngModel)]="form.title" required maxlength="100" /></label>
+    <label>Target
+      <select name="targetName" [(ngModel)]="form.targetName">
+        <option>All targets</option>
+        <option *ngFor="let s of targets">{{ s.name }}</option>
+      </select>
+    </label>
+    <label>Status
+      <select name="status" [(ngModel)]="form.status">
+        <option>Draft</option>
+        <option>Final</option>
+      </select>
+    </label>
+  </div>
+  <label>Summary <textarea name="summary" rows="3" [(ngModel)]="form.summary"></textarea></label>
+  <button type="button" class="link" (click)="fillSummary()">Fill summary from data</button>
+  <label>Findings <textarea name="findings" rows="4" [(ngModel)]="form.findings"></textarea></label>
+  <label>Recommendation <textarea name="recommendation" rows="3" [(ngModel)]="form.recommendation"></textarea></label>
+  <div class="actions">
+    <button type="submit" class="btn primary" [disabled]="!form.title.trim()">Save</button>
+    <button type="button" class="btn" (click)="form = null">Cancel</button>
+  </div>
+</form>
+
+<!-- Read and print a report -->
+<article class="card report" *ngIf="selected">
+  <div class="title-row">
+    <h2>{{ selected.title }}</h2>
+    <div class="actions no-print">
+      <button type="button" class="btn primary" (click)="print()">Print / Save as PDF</button>
+      <button type="button" class="btn" (click)="selected = null">Close</button>
+    </div>
+  </div>
+  <p class="hint">{{ selected.targetName }} · {{ selected.status }} · {{ selected.date | date: 'd MMM y' }} · Sample data</p>
+  <h3>Summary</h3>
+  <p class="text">{{ selected.summary || '-' }}</p>
+  <h3>Findings</h3>
+  <p class="text">{{ selected.findings || '-' }}</p>
+  <h3>Recommendation</h3>
+  <p class="text">{{ selected.recommendation || '-' }}</p>
+</article>
+
+<!-- List of saved reports -->
+<div class="card table-card no-print">
+  <div class="toolbar">
+    <input type="search" placeholder="Search reports" aria-label="Search reports" [(ngModel)]="search" />
+  </div>
+  <ag-grid-angular
+    class="ag-theme-quartz"
+    domLayout="autoHeight"
+    overlayNoRowsTemplate="No reports yet. Press New report to write one."
+    [rowData]="reports"
+    [columnDefs]="columns"
+    [defaultColDef]="defaultColumn"
+    [quickFilterText]="search"
+    [pagination]="true"
+    [paginationPageSize]="10"
+    [paginationPageSizeSelector]="[10, 20, 50]"
+    (cellClicked)="onCellClicked($event)"
+  ></ag-grid-angular>
+</div>

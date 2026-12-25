@@ -1,0 +1,101 @@
+/* Grid layout */
+.cards,
+.charts {
+  display: grid;
+  gap: 18px;
+}
+
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  margin-bottom: 18px;
+
+  .card {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  strong {
+    display: block;
+    margin: 8px 0 4px;
+    color: var(--text);
+    font-size: 34px;
+    font-weight: 700;
+  }
+
+  small {
+    font-weight: 400;
+  }
+
+  small::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+}
+
+/* Dot colour of each card */
+.blue { --dot: #3b6ef5; }
+.red { --dot: #e5484d; }
+.yellow { --dot: #f5a524; }
+.green { --dot: #17b26a; }
+
+.charts {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  margin: 18px 0;
+}
+
+@media (max-width: 900px) {
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Map filter buttons */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text);
+    font: 500 13px Inter, sans-serif;
+    cursor: pointer;
+  }
+
+  button.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-radius: 50%;
+  }
+
+  .low { background: #0aac23; }
+  .medium { background: #fbb315; }
+  .high { background: #dc3c3d; }
+}
+
+/* Chart size */
+.chart {
+  position: relative;
+  height: 230px;
+}
+
+/* Clickable cards */
+a.card { text-decoration: none; transition: transform 0.15s, border-color 0.15s; }
+a.card:hover { transform: translateY(-3px); border-color: var(--accent); }

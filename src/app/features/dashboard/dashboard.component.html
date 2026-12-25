@@ -1,0 +1,60 @@
+<!-- Page title -->
+<header class="page-header">
+  <div>
+  <h1>Dashboard</h1>
+  <p>Overview of targets, cases and events</p>
+  </div>
+</header>
+
+<!-- Key numbers -->
+<div class="cards">
+  <a class="card blue" routerLink="/targets">Total targets <strong>{{ totalTargets }}</strong><small>View all targets →</small></a>
+  <a class="card red" routerLink="/targets" [queryParams]="{ risk: 'High' }">High risk <strong>{{ highRisk }}</strong><small>View high risk →</small></a>
+  <div class="card yellow">Open cases <strong>{{ openCases }}</strong><small>Still being worked on</small></div>
+  <div class="card green">Total events <strong>{{ totalEvents }}</strong><small>Recorded so far</small></div>
+</div>
+
+<!-- World map with risk filter -->
+<div class="card">
+  <div class="title-row">
+    <h2>Event map</h2>
+    <div class="filters">
+      <button
+        *ngFor="let risk of filters"
+        type="button"
+        [class.selected]="risk === selectedRisk"
+        [attr.aria-pressed]="risk === selectedRisk"
+        (click)="filterMap(risk)"
+      >
+        <i *ngIf="risk !== 'All'" [ngClass]="risk.toLowerCase()"></i>{{ risk }}
+      </button>
+      <button type="button" (click)="resetView()">Reset view</button>
+    </div>
+  </div>
+  <p class="hint">Showing {{ shownEvents }} events. Click a dot for details.</p>
+  <div #map class="map"></div>
+</div>
+
+<!-- Two charts -->
+<div class="charts">
+  <div class="card">
+    <h2>Targets by risk</h2>
+    <div class="chart"><canvas #riskChart></canvas></div>
+  </div>
+  <div class="card">
+    <h2>Events in the last 6 months</h2>
+    <div class="chart"><canvas #monthChart></canvas></div>
+  </div>
+</div>
+
+<!-- Five newest events -->
+<div class="card table-card">
+  <h2>Recent events</h2>
+  <ag-grid-angular
+    class="ag-theme-quartz"
+    domLayout="autoHeight"
+    [rowData]="recentEvents"
+    [columnDefs]="columns"
+    [defaultColDef]="defaultColumn"
+  ></ag-grid-angular>
+</div>

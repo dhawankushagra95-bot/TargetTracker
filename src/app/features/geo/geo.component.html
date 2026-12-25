@@ -1,0 +1,46 @@
+<!-- Page title and buttons -->
+<header class="page-header">
+  <div>
+    <h1>Geo Intelligence</h1>
+    <p>Simulated events arriving on the map every 3 seconds</p>
+  </div>
+  <div class="actions">
+    <select aria-label="Choose a person" [ngModel]="selectedId" (ngModelChange)="selectTarget($event)">
+      <option [ngValue]="0">All targets</option>
+      <option *ngFor="let t of targets" [ngValue]="t.id">{{ t.name }}</option>
+    </select>
+    <button type="button" class="btn primary" (click)="running = !running">{{ running ? 'Pause' : 'Resume' }}</button>
+    <button type="button" class="btn" (click)="clear()">Clear</button>
+  </div>
+</header>
+
+<!-- Map on the left, live feed on the right -->
+<div class="split">
+  <div class="card">
+    <div #map class="map tall"></div>
+  </div>
+
+  <div class="card side">
+    <h2>Live feed <span class="live" *ngIf="running">● Live</span></h2>
+    <p class="hint">Click an event to find it on the map.</p>
+    <p *ngIf="!feed.length">Waiting for events…</p>
+    <ul class="list feed">
+      <li *ngFor="let e of feed">
+        <button type="button" class="link" (click)="show(e.dot)">{{ e.type }} · {{ e.target.name }}</button>
+        <span class="muted">near {{ e.city }} · {{ e.time | date: 'HH:mm:ss' }}</span>
+      </li>
+    </ul>
+
+    <!-- Past events of the chosen person -->
+    <ng-container *ngIf="selectedId">
+      <h2>History ({{ history.length }})</h2>
+      <p *ngIf="!history.length">No past events.</p>
+      <ul class="list feed">
+        <li *ngFor="let h of history">
+          <button type="button" class="link" (click)="show(h.dot)">{{ h.type }} · near {{ h.city }}</button>
+          <span class="muted">{{ h.date | date: 'd MMM y' }}</span>
+        </li>
+      </ul>
+    </ng-container>
+  </div>
+</div>

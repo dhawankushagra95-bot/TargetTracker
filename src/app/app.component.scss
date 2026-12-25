@@ -1,0 +1,68 @@
+/* Menu and page side by side */
+:host { display: flex; min-height: 100vh; }
+
+/* Side menu */
+nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 250px;
+  flex-shrink: 0;
+  padding: 20px 14px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 24px; font-size: 17px; font-weight: 700; }
+.logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; }
+
+/* Menu links */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+a.item:hover { background: var(--surface-hover); color: var(--text); }
+a.item.active { background: var(--accent-soft); color: var(--accent); }
+
+/* Icons */
+svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Right side: top bar and page */
+.content { flex: 1; min-width: 0; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 32px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.note { color: var(--muted); font-size: 13px; }
+
+/* Theme button */
+button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 13px Inter, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+button:hover { background: var(--surface-hover); }
+main { padding: 24px 32px; }
+
+/* Small screens: menu on top */
+@media (max-width: 720px) {
+  :host { flex-direction: column; }
+  nav { position: static; display: flex; flex-wrap: wrap; width: auto; height: auto; gap: 4px; }
+  .brand { width: 100%; padding-bottom: 8px; }
+  .topbar, main { padding-left: 14px; padding-right: 14px; }
+}
